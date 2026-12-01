@@ -1,0 +1,7 @@
+# 本地工作源，不进入图片仓库
+/废稿/
+/*.png
+/.sync-manifest.json
+
+# 兼容旧的 .repo 工作副本
+/.repo/
