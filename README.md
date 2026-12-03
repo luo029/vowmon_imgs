@@ -20,7 +20,7 @@ D:\Code\vowmon\imgs\           # 目录本身就是图片仓库根（原 .repo �
 - **`src\` 里的 PNG = 成品源图**：同步脚本只扫描 `src\` 一层 `*.png`，其他子目录一律跳过；`src\` 被 `.gitignore` 忽略，不会上传。
 - **`drafts\` 不上传**：废弃版本、备份、Canva 下载的原始拼图都放这里，不要留在 `src\`；整个目录默认忽略。
 - **`sprites\` 是仓库内容**：脚本把压缩后的 512 图写进这里再提交推送，不要手动改这里代替 `src\` 里的源图。
-- **`.sync-manifest.json`**：记录每个成品源文件的 SHA256，没变的图不会重复压缩推送。删了会全量重对一次，不影响仓库；本地清单默认忽略。
+- **`.sync-manifest.json`**：落在 `imgs\` 根目录（**不是 `imgs\src\`**）。每条记三样：`src_sha`（源图哈希）、`dst_sha`（512 产物实际哈希）、`dst_bytes`（产物字节）。**源哈希或产物哈希任一不符就重压**，不按「文件在不在」跳过。删了会全量重压一次，不影响仓库；本地清单默认忽略。
 
 ## 2. 涉及的仓库与路径
 
@@ -75,7 +75,7 @@ python D:\Code\vowmon\site\_tools\sync-sprites.py
 然后核对 `datas/game/vow-data.json` 里同编号条目的图片引用，缺什么补什么。
 
 - 只预览、不提交不推送：`python D:\Code\vowmon\site\_tools\sync-sprites.py --check`
-- 没变的图按清单哈希跳过；脚本会列出**仓库有、本地 `src\` 没有**的残留图，只提示、不自动删除。
+- 没变的图按 `src_sha` + `dst_sha` 双哈希判定，任一不符就重压；只读自检：`python D:\Code\vowmon\site\_tools\sync-sprites.py --verify`；脚本会列出**仓库有、本地 `src\` 没有**的残留图，只提示、不自动删除。
 
 ### 数据引用自动核对的口径
 
