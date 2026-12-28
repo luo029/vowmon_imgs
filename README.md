@@ -22,6 +22,19 @@ D:\Code\vowmon\imgs\           # 目录本身就是图片仓库根（原 .repo �
 - **`sprites\` 是仓库内容**：脚本把压缩后的 512 图写进这里再提交推送，不要手动改这里代替 `src\` 里的源图。
 - **`.sync-manifest.json`**：落在 `imgs\` 根目录（**不是 `imgs\src\`**）。每条记三样：`src_sha`（源图哈希）、`dst_sha`（512 产物实际哈希）、`dst_bytes`（产物字节）。**源哈希或产物哈希任一不符就重压**，不按「文件在不在」跳过。删了会全量重压一次，不影响仓库；本地清单默认忽略。
 
+### 道具图标目录（`items/`，2026-12-28 起，与精灵立绘分开）
+
+```
+D:\Code\vowmon\imgs\
+├── items\                  # 道具图标上线图（512×512 透明底），进 Git，按道具编号命名 iNNN.png
+└── src\items\              # 道具图标源图（1024×1024 透明底），只做本地源，不推送
+```
+
+- **`items\` 是上线图**：按道具编号命名 `iNNN.png`（如 `i014.png`），512×512 RGBA 透明底 PNG，等比缩放到长边 512、居中放入 512 方图保留 alpha，不放 WebP。传给前台的路径形如 `items/i014.png`。
+- **`src\items\` 是源图**：1024×1024 RGBA 透明底 PNG，主体居中、四周留白均衡；`/src/` 已被 `.gitignore` 忽略，不进 Git。
+- **与精灵分开**：`sprites/` 仍只归精灵立绘；`sync-sprites.py` 只扫 `src\` 顶层 `*.png`，道具图不得放进 `src\` 顶层，也不走 `sync-sprites.py`；道具图手动 `git add items/<编号>.png` 提交推送。
+- **缓存**：新道具首传不升 `imgVer`；以后替换同名道具图标，再按站点规则升 `site/js/site-config.js` 的 `imgVer`。
+
 ## 2. 涉及的仓库与路径
 
 | 用途 | 仓库 | 路径 / 文件 |
